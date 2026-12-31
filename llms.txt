@@ -1,0 +1,39 @@
+PrivacyGate — 文档外发前的隐私闸门
+
+PrivacyGate is a zero-upload, browser-local document privacy scanner for the agentic web.
+It checks .docx, .xlsx and .pptx files before they are sent to anyone or to any agent.
+
+Core promise
+- The file never leaves the user's device: all parsing and scanning happens in the browser.
+- No backend, no cookies, no telemetry, no third-party requests.
+- Open source (MIT): https://github.com/bpdmt/privacy-gate
+
+What it detects
+- Author / last-modified-by / company / manager / template metadata
+- Custom document properties and embedded thumbnails
+- Word comments, tracked insertions and deletions (deleted old text is recoverable), hidden text
+- Word HYPERLINK field codes, external relationships, embedded objects, internal header marks
+- Excel hidden and very-hidden worksheets, comments, hidden rows/columns, external workbook links
+- PowerPoint hidden slides, speaker notes, comments, external links, embedded objects
+- External hyperlinks and other external relationships
+
+Try it
+- Human UI: https://bpdmt.github.io/privacy-gate/
+- Auto-demo: https://bpdmt.github.io/privacy-gate/?scan=contract-review.docx
+- Samples: contract-review.docx, budget-salary.xlsx, roadshow-bp.pptx
+
+Agent entry points
+- Agent card: https://bpdmt.github.io/privacy-gate/agent-card.json
+- Discovery: https://bpdmt.github.io/privacy-gate/.well-known/agent.json
+- MCP-style manifest: https://bpdmt.github.io/privacy-gate/mcp.json
+- Interface contract: https://bpdmt.github.io/privacy-gate/interface.json
+- Report schema: https://bpdmt.github.io/privacy-gate/report.schema.json
+- Agent guide: https://bpdmt.github.io/privacy-gate/agents.md
+
+Browser API
+  window.PrivacyGate.scanFile(File) -> Promise<Report>
+  window.PrivacyGate.scanArrayBuffer(ArrayBuffer, filename) -> Promise<Report>
+  window.PrivacyGate.getLastReport() -> Report | null
+
+For full sanitization (create a .safe copy and re-scan), use the open-source
+doc-privacy-check CLI (pure Python standard library, offline).

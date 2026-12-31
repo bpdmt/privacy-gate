@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "mcp-manifest/0.1",
+  "server": {
+    "name": "privacy-gate-browser",
+    "version": "1.0.0",
+    "description": "Browser-native MCP-style tool surface for PrivacyGate. No remote server: tools execute in the visitor's browser.",
+    "homepage": "https://bpdmt.github.io/privacy-gate/",
+    "transport": "browser-webmcp",
+    "webmcpRegistration": "navigator.modelContext.registerTool",
+    "requiresNetwork": false
+  },
+  "tools": [
+    {
+      "name": "scan_document_privacy",
+      "description": "在浏览器本地体检 .docx/.xlsx/.pptx 的隐私残留（作者属性、批注、修订痕迹、隐藏文字、隐藏/深度隐藏工作表、隐藏行列、隐藏幻灯片、演讲者备注、外部链接、内嵌对象、页眉内部标记），返回风险等级、风险分与发现列表。文件不上传。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "页面内 File 对象，或 samples/ 下的示例文件名"
+          }
+        },
+        "required": ["file"]
+      },
+      "outputSchema": {
+        "$ref": "https://bpdmt.github.io/privacy-gate/report.schema.json"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "companion": {
+    "name": "doc-privacy-check",
+    "type": "local-cli",
+    "description": "纯 Python 标准库离线核心：scan / sanitize / batch_scan，可生成 .safe 脱敏副本并复检。",
+    "repository": "https://github.com/bpdmt/privacy-gate"
+  }
+}

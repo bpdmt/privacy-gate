@@ -1,0 +1,61 @@
+{
+  "schema": "agent-interface/0.1",
+  "name": "PrivacyGate",
+  "version": "1.0.0",
+  "baseUrl": "https://bpdmt.github.io/privacy-gate/",
+  "runtime": "browser",
+  "entry": {
+    "page": "index.html",
+    "script": "app.js",
+    "global": "window.PrivacyGate"
+  },
+  "methods": [
+    {
+      "name": "scanFile",
+      "signature": "scanFile(file: File) -> Promise<Report>",
+      "description": "Scans a File object (.docx/.xlsx/.pptx) locally and resolves with a Report."
+    },
+    {
+      "name": "scanArrayBuffer",
+      "signature": "scanArrayBuffer(buffer: ArrayBuffer, filename: string) -> Promise<Report>",
+      "description": "Scans raw bytes as an OOXML package; filename extension selects the scanner."
+    },
+    {
+      "name": "getLastReport",
+      "signature": "getLastReport() -> Report | null",
+      "description": "Returns the most recent report generated in this page."
+    },
+    {
+      "name": "reportToMarkdown",
+      "signature": "reportToMarkdown(report: Report) -> string",
+      "description": "Renders a Report as a human-readable Markdown checklist."
+    }
+  ],
+  "webmcp": {
+    "toolName": "scan_document_privacy",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "file": { "type": "string" }
+      },
+      "required": ["file"]
+    }
+  },
+  "urlTriggers": {
+    "scan": {
+      "query": "scan",
+      "allowed": ["contract-review.docx", "budget-salary.xlsx", "roadshow-bp.pptx"],
+      "example": "index.html?scan=contract-review.docx"
+    }
+  },
+  "samples": [
+    "samples/contract-review.docx",
+    "samples/budget-salary.xlsx",
+    "samples/roadshow-bp.pptx"
+  ],
+  "errorModel": {
+    "type": "PrivacyError",
+    "messageField": "message",
+    "uiElement": "#status"
+  }
+}

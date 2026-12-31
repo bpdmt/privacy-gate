@@ -1,0 +1,33 @@
+{
+  "schema": "open-agentic-web-registry/0.1",
+  "generated": "2026-12-31",
+  "description": "Machine-readable entry points for PrivacyGate and related open agentic-web building blocks.",
+  "entries": [
+    {
+      "id": "privacy-gate",
+      "type": "agentic-website",
+      "name": "PrivacyGate",
+      "url": "https://bpdmt.github.io/privacy-gate/",
+      "agent_card": "https://bpdmt.github.io/privacy-gate/agent-card.json",
+      "well_known": "https://bpdmt.github.io/privacy-gate/.well-known/agent.json",
+      "mcp": "https://bpdmt.github.io/privacy-gate/mcp.json",
+      "capabilities": ["document-privacy-scan"],
+      "runs": "browser",
+      "license": "MIT"
+    }
+  ],
+  "peers": [
+    {
+      "id": "nanda-index",
+      "name": "MIT Media Lab NANDA",
+      "url": "https://nanda.media.mit.edu/",
+      "note": "Referenced design inspiration for an open agent index; not an operational dependency."
+    },
+    {
+      "id": "world-wide-agentic-web",
+      "name": "World Wide Agentic Web",
+      "url": "https://worldwideagenticweb.org/",
+      "note": "Challenge organizer."
+    }
+  ]
+}

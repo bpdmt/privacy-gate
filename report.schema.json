@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bpdmt.github.io/privacy-gate/report.schema.json",
+  "title": "PrivacyGate Report",
+  "type": "object",
+  "required": ["filename", "format", "level", "score", "counts", "findings", "generated_at"],
+  "properties": {
+    "filename": { "type": "string" },
+    "format": { "enum": ["docx", "xlsx", "pptx"] },
+    "format_label": { "type": "string" },
+    "size_bytes": { "type": "integer", "minimum": 0 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "level": { "enum": ["高危", "中危", "低危", "清洁"] },
+    "level_icon": { "type": "string" },
+    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "counts": {
+      "type": "object",
+      "required": ["high", "medium", "low", "info"],
+      "properties": {
+        "high": { "type": "integer", "minimum": 0 },
+        "medium": { "type": "integer", "minimum": 0 },
+        "low": { "type": "integer", "minimum": 0 },
+        "info": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "category", "title", "detail", "evidence", "count"],
+        "properties": {
+          "code": { "type": "string" },
+          "severity": { "enum": ["high", "medium", "low", "info"] },
+          "category": { "type": "string" },
+          "title": { "type": "string" },
+          "detail": { "type": "string" },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "count": { "type": "integer", "minimum": 1 },
+          "location": { "type": "string" },
+          "auto_fix": { "type": "boolean" }
+        }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "engine": { "type": "string" }
+  }
+}

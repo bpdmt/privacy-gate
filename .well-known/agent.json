@@ -1,0 +1,27 @@
+{
+  "schema": "agent-discovery/0.1",
+  "service": "PrivacyGate",
+  "description": "Zero-upload document privacy preflight, callable in the browser by humans and agents.",
+  "canonical_agent_card": "https://bpdmt.github.io/privacy-gate/agent-card.json",
+  "name": "PrivacyGate",
+  "version": "1.0.0",
+  "homepage": "https://bpdmt.github.io/privacy-gate/",
+  "llms_txt": "https://bpdmt.github.io/privacy-gate/llms.txt",
+  "agents_md": "https://bpdmt.github.io/privacy-gate/agents.md",
+  "mcp_manifest": "https://bpdmt.github.io/privacy-gate/mcp.json",
+  "interface_contract": "https://bpdmt.github.io/privacy-gate/interface.json",
+  "registry": "https://bpdmt.github.io/privacy-gate/registry.json",
+  "tools": [
+    {
+      "name": "scan_document_privacy",
+      "description": "Scan a .docx/.xlsx/.pptx for privacy leaks before external sharing. Runs locally in the browser.",
+      "transport": "browser",
+      "entry": "https://bpdmt.github.io/privacy-gate/"
+    }
+  ],
+  "policy": {
+    "uploads_files": false,
+    "requires_login": false,
+    "license": "MIT"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "PrivacyGate",
+  "displayName": "PrivacyGate · 文档外发前的隐私闸门",
+  "description": "A zero-upload, browser-local and agent-callable privacy preflight for Word, Excel and PowerPoint documents. It detects author metadata, comments, tracked changes (including deleted text), hidden text, hidden/very-hidden sheets, hidden rows/columns, hidden slides, speaker notes, external links, embedded objects and internal header marks.",
+  "version": "1.0.0",
+  "protocolVersion": "0.1",
+  "url": "https://bpdmt.github.io/privacy-gate/",
+  "documentationUrl": "https://github.com/bpdmt/privacy-gate",
+  "provider": {
+    "organization": "PrivacyGate (open source, independent)",
+    "url": "https://github.com/bpdmt/privacy-gate"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "browserNative": true,
+    "webmcp": true,
+    "requiresServer": false,
+    "dataResidency": "user-device-only"
+  },
+  "defaultInputModes": [
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
+  "skills": [
+    {
+      "id": "document-privacy-scan",
+      "name": "文档隐私体检",
+      "description": "扫描 .docx/.xlsx/.pptx 的隐私残留，返回风险等级、0-100 风险分、分级发现列表与证据。解析完全在用户浏览器内完成，文件不离开设备。",
+      "tags": ["privacy", "documents", "ooxml", "agentic-web", "zero-upload", "security"],
+      "examples": [
+        "帮我检查这份采购合同评审稿外发前有哪些隐私残留",
+        "这个 Excel 里有没有隐藏表格或批注？",
+        "这份路演 PPT 的演讲者备注和隐藏页会不会泄露？"
+      ],
+      "inputModes": ["application/octet-stream"],
+      "outputModes": ["application/json"]
+    }
+  ],
+  "interfaces": {
+    "web_page": "https://bpdmt.github.io/privacy-gate/",
+    "auto_demo_url_template": "https://bpdmt.github.io/privacy-gate/?scan={sample}",
+    "samples": [
+      "contract-review.docx",
+      "budget-salary.xlsx",
+      "roadshow-bp.pptx"
+    ],
+    "browser_js_api": {
+      "global": "window.PrivacyGate",
+      "methods": [
+        "scanFile(File) -> Promise<Report>",
+        "scanArrayBuffer(ArrayBuffer, filename) -> Promise<Report>",
+        "getLastReport() -> Report | null",
+        "reportToMarkdown(Report) -> string"
+      ]
+    },
+    "webmcp_tool": "scan_document_privacy",
+    "mcp_manifest": "https://bpdmt.github.io/privacy-gate/mcp.json",
+    "interface_contract": "https://bpdmt.github.io/privacy-gate/interface.json"
+  },
+  "authentication": {
+    "schemes": ["none"],
+    "note": "No account, no API key. The scan runs in the visitor's browser."
+  },
+  "privacy": {
+    "uploadsUserFiles": false,
+    "thirdPartyRequests": false,
+    "telemetry": false,
+    "runsOfflineAfterLoad": true
+  },
+  "source": {
+    "repository": "https://github.com/bpdmt/privacy-gate",
+    "license": "MIT",
+    "coreRuleEngine": "https://github.com/bpdmt/ShareGuard (related) / doc-privacy-check v1.0.1"
+  }
+}

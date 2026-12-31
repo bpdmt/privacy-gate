@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrivacyGate · 文档外发前的隐私闸门（Agent-callable, zero-upload）</title>
+  <meta name="description" content="PrivacyGate 是一个开源、零上传、可被 Agent 调用的文档隐私体检站：在浏览器本地检查 Word / Excel / PowerPoint 外发前的作者、批注、修订、隐藏内容与外部链接。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M32 12l16 6v12c0 11-7 18-16 22-9-4-16-11-16-22V18z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M24 32l6 6 11-12' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="PrivacyGate 首页">
+        <span class="brand-mark">✓</span>
+        <span>PrivacyGate</span>
+        <span class="brand-sub">Open Agentic Web</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#scanner">在线体检</a>
+        <a href="#agents">For Agents</a>
+        <a href="#how">原理</a>
+        <a href="https://github.com/bpdmt/privacy-gate" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> Open Agentic Web Challenge · 2027</div>
+          <h1>把文档交给任何人、<br />任何 Agent 之前，<br /><span class="accent">先过一道隐私闸门。</span></h1>
+          <p class="lede">
+            PrivacyGate 是一个<strong>开源、可被 Agent 调用</strong>的文档隐私体检站。
+            把要外发的 Word / Excel / PowerPoint 拖进来，<strong>30 秒</strong>查出作者、批注、修订旧文、隐藏工作表/幻灯片、演讲者备注和外部链接。
+          </p>
+          <div class="hero-points">
+            <span>🔒 100% 浏览器本地运行</span>
+            <span>📭 文件不上传、不联网</span>
+            <span>🤖 可被 Agent 自动发现与调用</span>
+          </div>
+          <div class="hero-cta">
+            <a class="btn primary" href="#scanner">立即体检</a>
+            <a class="btn ghost" href="agent-card.json" target="_blank" rel="noopener">查看 Agent Card</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="hc-head"><span>体检报告</span><span class="hc-pill">本地完成</span></div>
+          <div class="hc-score">
+            <div class="hc-ring">100</div>
+            <div>
+              <div class="hc-title">🔴 高危</div>
+              <div class="hc-sub">检测到 5 类隐私残留</div>
+            </div>
+          </div>
+          <ul class="hc-list">
+            <li><span class="tag red">高危</span>含批注，批注人与内容会随文件外发</li>
+            <li><span class="tag red">高危</span>修订痕迹里还留着被删除的旧报价</li>
+            <li><span class="tag red">高危</span>隐藏文字包含底价备注</li>
+            <li><span class="tag orange">中危</span>文档属性暴露作者与最后修改人</li>
+          </ul>
+          <div class="hc-foot">Data never leaves this device.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scanner" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">TRY IT</div>
+            <h2>在线体检 · 不需要安装</h2>
+            <p>支持 .docx / .xlsx / .pptx。全部解析在浏览器内完成，没有服务器，也没有上传。</p>
+          </div>
+          <div class="sample-row">
+            <span class="sample-label">用示例试试：</span>
+            <button type="button" class="chip" data-sample="contract-review.docx">采购合同评审稿</button>
+            <button type="button" class="chip" data-sample="budget-salary.xlsx">预算与调薪表</button>
+            <button type="button" class="chip" data-sample="roadshow-bp.pptx">A 轮路演 BP</button>
+          </div>
+        </div>
+
+        <div class="scanner-grid">
+          <div class="drop-zone" id="drop" role="button" tabindex="0" aria-label="点击或拖拽上传文档">
+            <input type="file" id="file-input" accept=".docx,.xlsx,.pptx" hidden />
+            <div class="drop-icon">📄</div>
+            <div class="drop-title">点击选择文件，或拖拽到此处</div>
+            <div class="drop-sub">.docx · .xlsx · .pptx ｜ 最大 300 MB ｜ 文件不会离开本机</div>
+          </div>
+          <div class="side-note">
+            <h3>为什么可信</h3>
+            <ul>
+              <li><strong>零服务器</strong>：页面是静态站点，没有任何上传接口。</li>
+              <li><strong>纯本地解析</strong>：浏览器原生解压 ZIP + 读取 OOXML。</li>
+              <li><strong>开源可审计</strong>：规则与核心完全公开，欢迎对照源码。</li>
+              <li><strong>与 CLI 同源</strong>：规则来自开源项目 <em>doc-privacy-check</em>，完整脱敏可用本地 CLI 生成 <code>.safe</code> 副本。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div id="result" class="result" hidden></div>
+      </div>
+    </section>
+
+    <section id="agents" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">FOR AGENTS</div>
+            <h2>一个为 Agent 准备的网站</h2>
+            <p>不只是给人看的页面：站点公开了机器可读的 Agent 清单、工具契约与调用入口，任何浏览器 Agent 都能发现并调用同一套本地体检能力。</p>
+          </div>
+        </div>
+
+        <div class="agent-grid">
+          <article class="agent-card">
+            <div class="card-icon">🧭</div>
+            <h3>发现</h3>
+            <p>标准路径提供 Agent Card 与清单，声明能力、输入、输出与隐私策略。</p>
+            <ul class="link-list">
+              <li><a href=".well-known/agent.json" target="_blank" rel="noopener">/.well-known/agent.json</a></li>
+              <li><a href="agent-card.json" target="_blank" rel="noopener">/agent-card.json</a></li>
+              <li><a href="llms.txt" target="_blank" rel="noopener">/llms.txt</a></li>
+            </ul>
+          </article>
+          <article class="agent-card">
+            <div class="card-icon">🧰</div>
+            <h3>调用</h3>
+            <p>页面暴露 <code>window.PrivacyGate.scanFile(file)</code>，并注册 WebMCP 工具 <code>scan_document_privacy</code>；也可用 URL 参数直接触发示例体检。</p>
+            <ul class="link-list">
+              <li><a href="mcp.json" target="_blank" rel="noopener">/mcp.json</a></li>
+              <li><a href="interface.json" target="_blank" rel="noopener">/interface.json</a></li>
+              <li><a href="?scan=contract-review.docx">示例调用：?scan=contract-review.docx</a></li>
+            </ul>
+          </article>
+          <article class="agent-card">
+            <div class="card-icon">🔗</div>
+            <h3>互操作</h3>
+            <p>报告是稳定 JSON 结构；任何人都可以把 PrivacyGate 的结果接入自己的 Agent 工作流，或把站点作为工具写进自己的 Agent 配置。</p>
+            <ul class="link-list">
+              <li><a href="agents.md" target="_blank" rel="noopener">/agents.md</a></li>
+              <li><a href="registry.json" target="_blank" rel="noopener">/registry.json</a></li>
+              <li><a href="report.schema.json" target="_blank" rel="noopener">/report.schema.json</a></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="code-card">
+          <div class="code-tabs"><span>最小 Agent 调用示例</span></div>
+          <pre><code>// 浏览器 Agent / 页面脚本：调用本地体检并拿到 JSON
+const input = document.querySelector('#file-input');
+const report = await window.PrivacyGate.scanFile(input.files[0]);
+console.log(report.level, report.score, report.findings);
+
+// 或直接打开示例，自动体检
+// https://bpdmt.github.io/privacy-gate/?scan=contract-review.docx</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">HOW IT WORKS</div>
+            <h2>检查什么</h2>
+            <p>聚焦最容易被忽略、却最常在“外发”时翻车的几类隐私残留。</p>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <div class="feature">
+            <div class="f-icon">🪪</div>
+            <h3>文档属性</h3>
+            <p>作者、最后修改人、公司、负责人、模板路径、自定义属性、内嵌缩略图。</p>
+          </div>
+          <div class="feature">
+            <div class="f-icon">💬</div>
+            <h3>批注与修订</h3>
+            <p>Word 批注、修订插入/删除（被删旧文可还原）、隐藏文字；表格批注；PPT 批注。</p>
+          </div>
+          <div class="feature">
+            <div class="f-icon">🙈</div>
+            <h3>隐藏内容</h3>
+            <p>隐藏/深度隐藏工作表、隐藏行列、隐藏幻灯片、演讲者备注。</p>
+          </div>
+          <div class="feature">
+            <div class="f-icon">🔗</div>
+            <h3>外部引用</h3>
+            <p>外部超链接、HYPERLINK 域代码、外部工作簿链接、内嵌对象、页眉内部标记。</p>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <div>
+            <h3>想一键生成可外发的脱敏副本？</h3>
+            <p>浏览器版负责“快速体检”；完整清理用开源 CLI <strong>doc-privacy-check</strong>：原文件只读，输出 <code>.safe</code> 副本并自动复检，纯 Python 标准库、零依赖、零联网。</p>
+          </div>
+          <a class="btn primary" href="https://github.com/bpdmt/privacy-gate" target="_blank" rel="noopener">查看开源仓库 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="brand small"><span class="brand-mark">✓</span><span>PrivacyGate</span></div>
+        <p>Open-source, zero-upload privacy preflight for the agentic web.</p>
+      </div>
+      <div class="footer-links">
+        <a href="agent-card.json">Agent Card</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="LICENSE">MIT License</a>
+        <a href="https://github.com/bpdmt/privacy-gate" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

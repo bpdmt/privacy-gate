@@ -6,6 +6,7 @@
 
 - 在线站点：https://bpdmt.github.io/privacy-gate/
 - 自动演示：https://bpdmt.github.io/privacy-gate/?scan=contract-review.docx
+- 演示视频（44 秒真实录屏）：https://bpdmt.github.io/privacy-gate/demo/privacygate-demo.mp4
 - Agent Card：https://bpdmt.github.io/privacy-gate/agent-card.json
 
 ## 为什么做这个

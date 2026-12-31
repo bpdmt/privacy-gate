@@ -14,6 +14,7 @@ PrivacyGate is a zero-upload, browser-local privacy preflight for Word/Excel/Pow
 
 - Live site: https://bpdmt.github.io/privacy-gate/
 - Auto demo: https://bpdmt.github.io/privacy-gate/?scan=contract-review.docx
+- Demo video (44s real screencast, 1280×720 MP4): https://bpdmt.github.io/privacy-gate/demo/privacygate-demo.mp4
 - GitHub repo: https://github.com/bpdmt/privacy-gate
 - Agent card: https://bpdmt.github.io/privacy-gate/agent-card.json
 - Well-known discovery: https://bpdmt.github.io/privacy-gate/.well-known/agent.json
@@ -77,7 +78,7 @@ JavaScript, HTML, CSS, ZIP, OOXML, WebMCP, Agent Cards, GitHub Pages
 - [ ] GitHub Pages 站点可公开访问：`https://bpdmt.github.io/privacy-gate/`
 - [ ] 自动演示 URL 可访问：`https://bpdmt.github.io/privacy-gate/?scan=contract-review.docx`
 - [ ] Agent Card、well-known、llms.txt、agents.md、mcp.json、interface.json、report.schema.json 均 200
-- [ ] 演示视频上传到 YouTube/Vimeo（unlisted 即可）并拿到分享链接
+- [x] 演示视频已录制并托管：`demo/privacygate-demo.mp4`（44 秒、1280×720、真实浏览器操作：首页 → 合同体检 100 分 → Excel 83 → PPT → For Agents → 原理）；如需 Devpost 强制 YouTube/Vimeo，可由用户上传同一文件
 - [ ] Devpost 表单填写项目链接、仓库链接、视频链接、故事文本、Built with
 - [ ] 在 Devpost 官方页核对参赛资格与条款（特别是中国区资格与奖金发放）
 
